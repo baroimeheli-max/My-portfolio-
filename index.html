@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meheli's personal portfolio website">
+  <title>Meheli | Portfolio</title>
+
+  <style>
+    :root{
+      --purple:#511C6A;
+      --yellow:#DFDC71;
+      --light:#F8F7E8;
+      --white:#FFFFFF;
+      --dark:#24122D;
+      --muted:#6D6470;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      background:var(--light);
+      color:var(--dark);
+      line-height:1.6;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:var(--purple);
+      padding:18px 7%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 4px 18px rgba(36,18,45,.15);
+    }
+
+    .logo{
+      color:var(--yellow);
+      font-size:24px;
+      font-weight:800;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:28px;
+      list-style:none;
+    }
+
+    nav a{
+      color:var(--white);
+      text-decoration:none;
+      font-size:14px;
+      font-weight:700;
+      transition:.2s;
+    }
+
+    nav a:hover{
+      color:var(--yellow);
+    }
+
+    .menu-btn{
+      display:none;
+      border:0;
+      background:transparent;
+      color:var(--white);
+      font-size:28px;
+      cursor:pointer;
+    }
+
+    .hero{
+      min-height:88vh;
+      padding:80px 7%;
+      display:flex;
+      align-items:center;
+      background:var(--purple);
+      color:var(--white);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero:after{
+      content:"";
+      position:absolute;
+      width:430px;
+      height:430px;
+      right:-170px;
+      bottom:-220px;
+      border-radius:50%;
+      background:var(--yellow);
+    }
+
+    .hero:before{
+      content:"";
+      position:absolute;
+      width:170px;
+      height:170px;
+      right:18%;
+      top:12%;
+      border:2px solid rgba(223,220,113,.35);
+      border-radius:50%;
+    }
+
+    .hero-content{
+      max-width:780px;
+      position:relative;
+      z-index:2;
+    }
+
+    .label{
+      display:inline-block;
+      padding:8px 15px;
+      border-radius:30px;
+      background:var(--yellow);
+      color:var(--purple);
+      font-size:13px;
+      font-weight:800;
+      margin-bottom:22px;
+    }
+
+    h1{
+      font-size:clamp(48px,8vw,86px);
+      line-height:1;
+      margin-bottom:24px;
+    }
+
+    h1 span{
+      color:var(--yellow);
+    }
+
+    .hero p{
+      max-width:650px;
+      font-size:19px;
+      color:#F4EEF7;
+      margin-bottom:32px;
+    }
+
+    .btn{
+      display:inline-block;
+      background:var(--yellow);
+      color:var(--purple);
+      text-decoration:none;
+      padding:14px 24px;
+      border-radius:8px;
+      font-weight:800;
+      transition:.2s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    section{
+      padding:85px 7%;
+    }
+
+    .heading{
+      margin-bottom:35px;
+    }
+
+    .heading small{
+      color:var(--purple);
+      font-weight:800;
+      letter-spacing:1px;
+    }
+
+    .heading h2{
+      color:var(--purple);
+      font-size:clamp(34px,5vw,50px);
+      line-height:1.1;
+      margin-top:6px;
+    }
+
+    .about-box,
+    .card,
+    .skill{
+      background:var(--white);
+      box-shadow:0 10px 30px rgba(81,28,106,.08);
+    }
+
+    .about-box{
+      max-width:900px;
+      padding:32px;
+      border-left:8px solid var(--yellow);
+      border-radius:12px;
+      font-size:18px;
+    }
+
+    .education{
+      background:var(--yellow);
+    }
+
+    .education .heading small,
+    .education .heading h2{
+      color:var(--purple);
+    }
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:24px;
+    }
+
+    .card{
+      padding:30px;
+      border-radius:14px;
+      border-top:5px solid var(--purple);
+      transition:.2s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      border-top-color:var(--yellow);
+    }
+
+    .card h3{
+      color:var(--purple);
+      font-size:22px;
+      margin-bottom:8px;
+    }
+
+    .card p{
+      color:var(--muted);
+    }
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+    }
+
+    .skill{
+      padding:18px;
+      border-radius:10px;
+      color:var(--purple);
+      font-weight:700;
+      border:2px solid transparent;
+      transition:.2s;
+    }
+
+    .skill:hover{
+      background:var(--yellow);
+      border-color:var(--purple);
+      transform:translateY(-3px);
+    }
+
+    .contact{
+      background:var(--purple);
+      text-align:center;
+      color:var(--white);
+    }
+
+    .contact .heading small,
+    .contact .heading h2{
+      color:var(--yellow);
+    }
+
+    .contact p{
+      max-width:600px;
+      margin:0 auto 25px;
+      color:#F4EEF7;
+    }
+
+    .email{
+      display:inline-block;
+      padding:15px 24px;
+      border-radius:8px;
+      background:var(--yellow);
+      color:var(--purple);
+      text-decoration:none;
+      font-weight:800;
+      transition:.2s;
+    }
+
+    .email:hover{
+      transform:translateY(-3px);
+    }
+
+    footer{
+      padding:22px;
+      text-align:center;
+      background:var(--dark);
+      color:#CFC4D4;
+      font-size:13px;
+    }
+
+    @media(max-width:700px){
+      nav{
+        padding:15px 5%;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+
+      nav ul{
+        display:none;
+        position:absolute;
+        top:64px;
+        left:0;
+        width:100%;
+        background:var(--purple);
+        flex-direction:column;
+        gap:0;
+        padding:10px 5% 18px;
+      }
+
+      nav ul.show{
+        display:flex;
+      }
+
+      nav li{
+        border-bottom:1px solid rgba(255,255,255,.12);
+      }
+
+      nav a{
+        display:block;
+        padding:12px 0;
+      }
+
+      section,
+      .hero{
+        padding-left:5%;
+        padding-right:5%;
+      }
+
+      .hero{
+        min-height:80vh;
+      }
+
+      .hero p{
+        font-size:17px;
+      }
+
+      .card-grid,
+      .skills{
+        grid-template-columns:1fr;
+      }
+
+      .hero:after{
+        width:260px;
+        height:260px;
+        right:-120px;
+        bottom:-130px;
+      }
+
+      .hero:before{
+        width:100px;
+        height:100px;
+        right:8%;
+        top:15%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">MEHELI</div>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+      ☰
+    </button>
+
+    <ul id="navLinks">
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#education" onclick="closeMenu()">Education</a></li>
+      <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+      <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="label">SOCIOLOGY HONOURS STUDENT</div>
+
+      <h1>Hello, I'm <span>Meheli.</span></h1>
+
+      <p>
+        I am a hardworking, friendly, and responsible person who enjoys
+        learning new things, gaining experience, and improving my skills.
+      </p>
+
+      <a class="btn" href="#contact">Contact Me</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="heading">
+      <small>01 — ABOUT ME</small>
+      <h2>About Me</h2>
+    </div>
+
+    <div class="about-box">
+      I am a Sociology Honours student. I am hardworking, friendly, and
+      willing to learn new things. I like improving my skills and gaining
+      new experiences for my future career.
+    </div>
+  </section>
+
+  <section id="education" class="education">
+    <div class="heading">
+      <small>02 — EDUCATION</small>
+      <h2>My Education</h2>
+    </div>
+
+    <div class="card">
+      <h3>BA Sociology Honours</h3>
+      <p>Surya Sen Mahavidyalaya</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="heading">
+      <small>03 — EXPERIENCE</small>
+      <h2>My Experience</h2>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <h3>LIC Agent</h3>
+        <p>
+          I work as an LIC Agent and have gained experience in communication
+          and customer handling.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Web Technology Internship</h3>
+        <p>
+          I am currently doing an internship in Web Technology under Test Tube.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Basic Computer Skills</h3>
+        <p>
+          I have learned basic computer skills and continue to improve my
+          digital knowledge.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="heading">
+      <small>04 — SKILLS</small>
+      <h2>My Skills</h2>
+    </div>
+
+    <div class="skills">
+      <div class="skill">Communication</div>
+      <div class="skill">Teamwork</div>
+      <div class="skill">Basic Computer Skills</div>
+      <div class="skill">Time Management</div>
+      <div class="skill">Customer Handling</div>
+      <div class="skill">Quick Learner</div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="heading">
+      <small>05 — CONTACT</small>
+      <h2>Let's Connect</h2>
+    </div>
+
+    <p>Feel free to contact me through my email.</p>
+
+    <a class="email" href="mailto:baroimeheli@gmail.com">
+      baroimeheli@gmail.com
+    </a>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Meheli. All Rights Reserved.
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("navLinks").classList.toggle("show");
+    }
+
+    function closeMenu(){
+      document.getElementById("navLinks").classList.remove("show");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
